@@ -1,0 +1,716 @@
+---
+import Icon from '../components/Icon.astro';
+import { icons } from '../lib/icons';
+
+const platforms = [
+  { name: 'YouTube', icon: 'youtube', tint: '#FF0033' },
+  { name: 'TikTok', icon: 'tiktok', tint: '#111111' },
+  { name: 'Instagram', icon: 'instagram', tint: '#E1306C' },
+  { name: 'Facebook', icon: 'facebook', tint: '#1877F2' },
+  { name: 'X / Twitter', icon: 'x', tint: '#111111' },
+  { name: 'Vimeo', icon: 'vimeo', tint: '#17A6D8' },
+  { name: 'Reddit', icon: 'reddit', tint: '#FF4500' },
+  { name: 'Pinterest', icon: 'pinterest', tint: '#E60023' },
+];
+
+const steps = [
+  { icon: 'link', text: 'Copy any video link' },
+  { icon: 'video', text: 'Paste it, pick a quality' },
+  { icon: 'download', text: 'Save as MP4 or MP3' },
+];
+
+const features = [
+  { icon: 'video', title: 'Original quality', text: 'Every resolution the upload has, 144p up to 4K and 8K.' },
+  { icon: 'music', title: 'MP3 in one click', text: 'Pull just the sound from any video at the best bitrate.' },
+  { icon: 'flash', title: 'One clean file', text: 'Video and audio are merged into a single MP4 for you.' },
+  { icon: 'shield', title: 'Private by default', text: 'No ads, no sign-up. It runs on your own machine.' },
+];
+
+const stats = [
+  ['8', 'K', 'highest quality'],
+  ['2', '', 'MP4 and MP3'],
+  ['0', '', 'ads or sign-ups'],
+  ['100', '%', 'free to use'],
+];
+
+const faqs = [
+  ['Which sites are supported?', 'More than 1,000 sites, including YouTube, TikTok, Instagram, Facebook, X, Vimeo, Reddit, Pinterest, Dailymotion and Twitch clips. Gr8r Save is built on yt-dlp, the open-source download engine.'],
+  ['Can I download 4K and HD?', 'Yes. Gr8r Save lists every quality the original upload has, from 144p up to 4K and 8K. If the creator uploaded in 4K, you can save it in 4K.'],
+  ['Why does 4K take longer?', 'At 1080p and above, sites like YouTube send the video and the audio separately. Gr8r Save downloads both and joins them into one MP4, so larger files take a little longer.'],
+  ['Why does a video fail?', 'Private videos, videos that need a login, and some live streams cannot be downloaded. Check that the link opens in a private browser window.'],
+  ['Is it legal?', 'Downloading is fine for your own uploads, Creative Commons videos and content you have permission to use. Respect creators and each platform’s terms.'],
+];
+
+// Pixel "download arrow" logo on a 5×6 grid
+const logoCells = [[2,0],[2,1],[0,2],[2,2],[4,2],[1,3],[2,3],[3,3],[2,4],[0,5],[1,5],[2,5],[3,5],[4,5]];
+const logo = `<svg width="20" height="24" viewBox="0 0 20 24" aria-hidden="true">${logoCells
+  .map(([c, r]) => `<rect x="${c * 4}" y="${r * 4}" width="4" height="4" fill="${r === 5 ? '#111' : '#FF4D12'}"/>`)
+  .join('')}</svg>`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gr8r Save: Download videos from any site in HD &amp; 4K</title>
+  <meta name="description" content="Paste a link from YouTube, TikTok, Instagram, Facebook and more. Download in 4K, Full HD, HD or MP3." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'><g fill='%23FF4D12'><rect x='8' width='4' height='4'/><rect x='8' y='4' width='4' height='4'/><rect y='8' width='4' height='4'/><rect x='8' y='8' width='4' height='4'/><rect x='16' y='8' width='4' height='4'/><rect x='4' y='12' width='12' height='4'/><rect x='8' y='16' width='4' height='4'/></g><rect y='20' width='20' height='4' fill='%23111'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <a href="/" class="logo"><span set:html={logo} />Gr8r Save</a>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#why">Why us</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#top" class="btn-dark">Start saving <Icon name="download" size={16} /></a>
+    </header>
+
+    <main class="rails">
+      <!-- hero -->
+      <section class="hero" id="top">
+        <span class="badge"><i></i>1,000+ sites · Up to 8K · No sign-up</span>
+        <h1><span class="soft"><span class="nb">Any link.</span> <span class="nb">Any platform.</span></span><br />Saved in <span class="px">4K</span>.</h1>
+        <p class="sub">Drop a link from YouTube, TikTok, Instagram or 1,000+ other sites. Gr8r Save finds every quality it has and hands you one clean file, as MP4 or MP3.</p>
+      </section>
+
+      <section class="zone">
+        <div class="ruled">
+          <span class="mk tl"></span><span class="mk tr"></span><span class="mk bl"></span><span class="mk br"></span>
+
+          <div class="tray">
+            <form id="form" class="box" autocomplete="off">
+              <label class="box-field">
+                <Icon name="link" size={18} class="field-icon" />
+                <input id="url" type="url" name="url" placeholder="Paste a video link…" required aria-label="Video link" />
+              </label>
+              <div class="box-bar">
+                <button type="button" id="paste" class="tool" title="Paste from clipboard"><Icon name="paste" size={16} /><span>Paste</span></button>
+                <span class="works" title="YouTube, TikTok, Instagram, Facebook, X, Vimeo and 1,000+ more">
+                  {platforms.slice(0, 5).map((p) => <Icon name={p.icon} size={15} />)}
+                  <em>+1,000</em>
+                </span>
+                <span class="auto">Auto quality <i>▾</i></span>
+                <button type="submit" id="go" class="send">
+                  <span>Get video</span>
+                  <Icon name="download" size={16} class="go-icon" />
+                  <Icon name="loading" size={16} class="spin" />
+                </button>
+              </div>
+            </form>
+            <p class="tray-note"><Icon name="shield" size={14} /> Free and private. No ads, no sign-up, runs on your own machine.</p>
+          </div>
+
+          <div id="error" class="notice" role="alert" hidden>
+            <span class="notice-icon"></span>
+            <div class="notice-body">
+              <b class="notice-title"></b>
+              <span class="notice-text"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-zone">
+        <article id="result" class="result" hidden>
+          <div class="media">
+            <img id="thumb" alt="" />
+            <span id="dur" class="dur"></span>
+            <span id="plat" class="plat"></span>
+          </div>
+          <div class="info">
+            <span class="badge sm"><i></i>Ready to download</span>
+            <h2 id="title"></h2>
+            <p id="uploader" class="muted"></p>
+            <div class="opt-head"><span>Quality</span><span>Format · Size</span><span></span></div>
+            <div id="options" class="options"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="cells" id="how">
+        {steps.map((s, i) => (
+          <div class="cell">
+            <span class="cell-icon"><Icon name={s.icon} size={18} /></span>
+            <p><b>0{i + 1}</b>{s.text}</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="head" id="why">
+        <span class="badge"><i></i>Why Gr8r Save</span>
+        <h2>Built for people who <span class="soft">just want the file.</span></h2>
+      </section>
+
+      <section class="row four">
+        {features.map((f) => (
+          <div>
+            <span class="cell-icon"><Icon name={f.icon} size={18} /></span>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="counter" data-dots-host>
+        <span class="badge"><i></i>Supported sites</span>
+        <h2><span class="nb">One paste box.</span> <span class="soft nb">Every site.</span></h2>
+        <canvas class="dots counter-dots" data-text="1,000+" data-theme="light" data-gap="11" data-radius="120" aria-label="1,000+ supported sites" role="img"></canvas>
+        <span class="pill-note">Sites supported, and counting <b>· via yt-dlp</b></span>
+      </section>
+
+      <section class="row four stats">
+        {stats.map(([n, s, l]) => (
+          <div><strong>{n}<em>{s}</em></strong><span>{l}</span></div>
+        ))}
+      </section>
+
+      <section class="head" id="platforms">
+        <span class="badge"><i></i>Platforms</span>
+        <h2>Works <span class="soft">wherever</span> your videos live.</h2>
+      </section>
+      <section class="grid">
+        {platforms.map((p) => (
+          <div class="tile" style={`--tint:${p.tint}`}>
+            <span class="tile-icon"><Icon name={p.icon} size={18} /></span>
+            <span>{p.name}</span>
+          </div>
+        ))}
+      </section>
+
+      <section class="faq" id="faq">
+        <div>
+          <span class="badge"><i></i>FAQ</span>
+          <h2>Questions, <span class="soft">answered.</span></h2>
+        </div>
+        <div class="faq-list">
+          {faqs.map(([q, a]) => (
+            <details><summary>{q}</summary><p>{a}</p></details>
+          ))}
+        </div>
+      </section>
+
+    </main>
+
+    <!-- CTA + footer, one black block -->
+    <footer class="foot">
+      <div class="foot-in">
+        <div class="cta">
+          <div>
+            <span class="badge dark"><i></i>Ready when you are</span>
+            <h2>Stop screen-recording.<br /><span class="soft">Start saving.</span></h2>
+            <p class="cta-note">Free · No account needed · Up to 8K</p>
+          </div>
+          <a href="#top" class="btn-light">Paste a link <span class="arr">›</span></a>
+        </div>
+
+        <div class="foot-divider"><span class="mk-d l"></span><span class="mk-d r"></span></div>
+
+        <div class="foot-top">
+          <span class="foot-copy">© {new Date().getFullYear()} Gr8r Save · A product by Gr8r Studio</span>
+          <nav class="foot-links" aria-label="Footer">
+            <span class="foot-label">Jump to:</span>
+            <a href="#how" class="ghost-btn"><Icon name="link" size={14} />How it works</a>
+            <a href="#platforms" class="ghost-btn"><Icon name="video" size={14} />Platforms</a>
+            <a href="#faq" class="ghost-btn"><Icon name="alert" size={14} />FAQ</a>
+            <a href="#top" class="ghost-btn"><Icon name="download" size={14} />Start</a>
+          </nav>
+        </div>
+
+        <div class="foot-mark" data-dots-host>
+          <canvas class="dots wordmark" data-text="Gr8r Save" data-logo="1" data-gap="9" data-radius="170" aria-label="Gr8r Save" role="img"></canvas>
+        </div>
+        <p class="foot-legal">Only download videos you own or have permission to use.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    import '../lib/dots';
+  </script>
+
+  <script is:inline define:vars={{ icons }}>
+    const $ = (s) => document.querySelector(s);
+    const svg = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" aria-hidden="true">${icons[n]}</svg>`;
+    const fmtSize = (b) => !b ? '' : b > 1e9 ? (b / 1e9).toFixed(2) + ' GB' : (b / 1e6).toFixed(1) + ' MB';
+    const fmtDur = (s) => {
+      if (!s) return '';
+      s = Math.round(s);
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = String(s % 60).padStart(2, '0');
+      return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;
+    };
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const form = $('#form'), input = $('#url'), go = $('#go'), err = $('#error'), result = $('#result');
+    let currentUrl = '';
+
+    // Message card under the paste box: "info" for the hosted preview, red for real errors.
+    function showError(msg, info = false) {
+      err.hidden = !msg;
+      if (!msg) return;
+      err.classList.toggle('is-info', info);
+      err.querySelector('.notice-icon').innerHTML = svg(info ? 'download' : 'alert', 18);
+      err.querySelector('.notice-title').textContent = info ? 'Downloads run on your computer' : 'Couldn’t get this video';
+      err.querySelector('.notice-text').textContent = msg;
+      err.style.animation = 'none'; err.offsetHeight; err.style.animation = '';
+    }
+
+    $('#paste').addEventListener('click', async () => {
+      try {
+        input.value = (await navigator.clipboard.readText()).trim();
+        input.focus();
+      } catch { input.focus(); }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showError('');
+      result.hidden = true;
+      go.classList.add('busy'); go.disabled = true;
+      try {
+        const r = await fetch('/api/info?url=' + encodeURIComponent(input.value.trim()));
+        const data = await r.json();
+        if (data.hosted) return showError(data.error, true);
+        if (!r.ok) throw new Error(data.error);
+        currentUrl = input.value.trim();
+        render(data);
+      } catch (ex) {
+        showError(ex.message || 'Something went wrong. Try again.');
+      } finally {
+        go.classList.remove('busy'); go.disabled = false;
+      }
+    });
+
+    function render(d) {
+      const thumb = $('#thumb');
+      thumb.src = d.thumbnail || ''; thumb.hidden = !d.thumbnail;
+      $('#dur').textContent = fmtDur(d.duration); $('#dur').hidden = !d.duration;
+      $('#plat').textContent = d.platform;
+      $('#title').textContent = d.title;
+      $('#uploader').textContent = d.uploader ? 'by ' + d.uploader : '';
+      $('#options').innerHTML = d.options.map((o) => `
+        <div class="opt${o.id === 'audio' ? ' audio' : ''}" data-q="${esc(o.id)}">
+          <span class="q">${svg(o.id === 'audio' ? 'music' : 'video', 16)}<b>${esc(o.label)}</b>${o.badge ? `<em>${esc(o.badge)}</em>` : ''}</span>
+          <span class="meta">${o.ext.toUpperCase()}${o.size ? ' · ~' + fmtSize(o.size) : ''}</span>
+          <button type="button" class="dl"><span>Download</span>${svg('download', 14)}</button>
+          <div class="bar"><i></i></div>
+        </div>`).join('');
+      result.hidden = false;
+      result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    $('#options').addEventListener('click', async (e) => {
+      const btn = e.target.closest('.dl');
+      if (!btn || btn.disabled) return;
+      const row = btn.closest('.opt');
+      const label = btn.querySelector('span'), bar = row.querySelector('.bar i'), meta = row.querySelector('.meta');
+      const metaText = meta.textContent;
+      btn.disabled = true; row.classList.add('active'); label.textContent = 'Starting…';
+      try {
+        const r = await fetch('/api/download', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: currentUrl, quality: row.dataset.q }),
+        });
+        const { id, error } = await r.json();
+        if (!r.ok) throw new Error(error);
+        while (true) {
+          await new Promise((res) => setTimeout(res, 700));
+          const p = await (await fetch('/api/progress?id=' + id)).json();
+          if (p.status === 'error' || p.error) throw new Error(p.error || 'Download failed.');
+          bar.style.width = (p.status === 'processing' || p.status === 'done' ? 100 : p.percent) + '%';
+          if (p.status === 'downloading') {
+            label.textContent = Math.floor(p.percent) + '%';
+            meta.textContent = [p.part > 1 ? 'Audio' : 'Video', p.speed, p.eta && p.eta !== 'Unknown' ? p.eta + ' left' : ''].filter(Boolean).join(' · ');
+          } else if (p.status === 'processing') {
+            label.textContent = 'Finishing…'; meta.textContent = 'Merging video and audio';
+          } else if (p.status === 'done') {
+            window.location.href = '/api/file?id=' + id;
+            btn.innerHTML = '<span>Saved</span>' + svg('check', 14);
+            row.classList.add('done'); meta.textContent = metaText;
+            break;
+          }
+        }
+      } catch (ex) {
+        showError(ex.message);
+        btn.disabled = false; label.textContent = 'Retry'; meta.textContent = metaText; bar.style.width = '0';
+      } finally {
+        row.classList.remove('active');
+      }
+    });
+  </script>
+
+  <script is:inline>
+    // FAQ: smooth accordion. Opening one question closes the others.
+    (() => {
+      const items = [...document.querySelectorAll('.faq details')];
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ease = 'cubic-bezier(.22,.61,.36,1)';
+      items.forEach((d) => { if (d.open) d.classList.add('is-open'); });
+
+      function expand(d) {
+        const p = d.querySelector('p');
+        d.open = true; d.classList.add('is-open');
+        if (reduce) return;
+        p.getAnimations().forEach((a) => a.cancel());
+        p.animate(
+          [{ height: '0px', opacity: 0, marginTop: '0px', transform: 'translateY(-4px)' },
+           { height: p.scrollHeight + 'px', opacity: 1, marginTop: '8px', transform: 'none' }],
+          { duration: 320, easing: ease });
+      }
+      function collapse(d) {
+        const p = d.querySelector('p');
+        d.classList.remove('is-open');
+        if (reduce) { d.open = false; return; }
+        p.getAnimations().forEach((a) => a.cancel());
+        const a = p.animate(
+          [{ height: p.offsetHeight + 'px', opacity: 1, marginTop: '8px' },
+           { height: '0px', opacity: 0, marginTop: '0px' }],
+          { duration: 260, easing: ease });
+        a.onfinish = () => { if (!d.classList.contains('is-open')) d.open = false; };
+      }
+
+      items.forEach((d) => {
+        d.querySelector('summary').addEventListener('click', (e) => {
+          e.preventDefault();
+          if (d.classList.contains('is-open')) return collapse(d);
+          items.forEach((o) => { if (o !== d && o.classList.contains('is-open')) collapse(o); });
+          expand(d);
+        });
+      });
+    })();
+  </script>
+
+  <script is:inline>
+    // Smooth scrolling for every in-page link (nav, footer, CTA).
+    (() => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      let raf = 0;
+
+      function scrollToY(y) {
+        cancelAnimationFrame(raf);
+        const start = scrollY, dist = y - start;
+        if (reduce || Math.abs(dist) < 2) return scrollTo(0, y);
+        const dur = Math.min(1100, Math.max(450, Math.abs(dist) * 0.35));
+        const t0 = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          scrollTo(0, start + dist * ease(t));
+          if (t < 1) raf = requestAnimationFrame(step);
+        };
+        raf = requestAnimationFrame(step);
+      }
+      // stop the animation if the user scrolls by hand
+      ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => cancelAnimationFrame(raf), { passive: true }));
+
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+        const id = a.getAttribute('href').slice(1);
+        const el = id ? document.getElementById(id) : null;
+        if (!el && id) return;
+        e.preventDefault();
+        const y = id === 'top' || !el ? 0 : el.getBoundingClientRect().top + scrollY - 24;
+        scrollToY(Math.max(0, y));
+        history.replaceState(null, '', id ? '#' + id : location.pathname);
+        if (id === 'top') setTimeout(() => document.getElementById('url')?.focus({ preventScroll: true }), 500);
+      });
+    })();
+  </script>
+
+  <style is:global>
+    :root {
+      --bg: #EDEDEB;
+      --page: #FAFAF9;
+      --white: #FFFFFF;
+      --ink: #111111;
+      --ink-2: #3B3B3B;
+      --muted: #6E6E6E;
+      --soft: #A6A6A6;
+      --line: #E7E7E5;
+      --line-2: #DCDCDA;
+      --orange: #FF4D12;
+      --orange-dark: #E13C05;
+      --orange-tint: #FFEEE6;
+      --sans: Inter, system-ui, sans-serif;
+      --pixel: "Pixelify Sans", monospace;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --rail: 56px;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; line-height: 1.55; font-feature-settings: 'cv11', 'ss01'; padding: 12px; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    [hidden] { display: none !important; }
+    .muted { color: var(--muted); }
+    .soft { color: var(--soft); }
+
+    /* framed page */
+    .page { position: relative; max-width: 1440px; margin: 0 auto; background: var(--page); border: 1px solid var(--line-2); border-radius: 22px; overflow: hidden; }
+    .rails { margin: 0 var(--rail); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+    .rails > section { position: relative; border-top: 1px solid var(--line); }
+    .rails > section.hero { border-top: 0; }
+    /* orange "+" markers where section lines cross the rails */
+    .rails > section:not(.hero)::before, .rails > section:not(.hero)::after { content: ''; position: absolute; top: -6px; width: 11px; height: 11px; z-index: 2;
+      background: linear-gradient(var(--orange), var(--orange)) center/1.5px 100% no-repeat, linear-gradient(var(--orange), var(--orange)) center/100% 1.5px no-repeat; }
+    .rails > section::before { left: -6px; }
+    .rails > section::after { right: -6px; }
+
+    /* nav */
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px var(--rail); border-bottom: 1px solid var(--line); background: var(--white); }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -0.03em; }
+    .logo > span { display: inline-flex; }
+    .nav nav { display: flex; gap: 32px; font-size: 14.5px; color: var(--ink-2); }
+    .nav nav a:hover { color: var(--orange); }
+    .btn-dark, .btn-orange { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; border-radius: 10px; transition: background .15s, transform .15s; }
+    .btn-dark { padding: 10px 16px; font-size: 14px; background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: var(--orange); }
+    .btn-orange { padding: 14px 22px; font-size: 16px; background: var(--orange); color: #fff; box-shadow: 0 10px 24px -10px rgba(255,77,18,.7); }
+    .btn-orange:hover { background: var(--orange-dark); }
+    .btn-dark:active, .btn-orange:active { transform: scale(.98); }
+
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--white); border: 1px solid var(--line-2); border-radius: 7px; font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+    .badge.sm { padding: 3px 8px; font-size: 10.5px; }
+
+    /* hero */
+    .hero { text-align: center; padding: 84px 28px 48px; }
+    h1 { font-size: clamp(42px, 6.6vw, 80px); line-height: 1.02; font-weight: 700; letter-spacing: -0.045em; margin: 26px 0 22px; }
+    h1 .soft { font-weight: 600; }
+    .nb { display: inline-block; }
+    .px { font-family: var(--pixel); font-weight: 700; color: var(--orange); letter-spacing: -0.02em; }
+    .sub { font-size: clamp(16px, 1.5vw, 18px); color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    /* input zone with ruled column + orange corner markers */
+    .zone { padding: 0 28px; }
+    .ruled { position: relative; max-width: 700px; margin: 0 auto; padding: 44px 28px 48px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+    .mk { position: absolute; width: 11px; height: 11px; background: linear-gradient(var(--orange), var(--orange)) center/1.5px 100% no-repeat, linear-gradient(var(--orange), var(--orange)) center/100% 1.5px no-repeat; }
+    .mk.tl { left: -6px; top: -6px; } .mk.tr { right: -6px; top: -6px; } .mk.bl { left: -6px; bottom: -6px; } .mk.br { right: -6px; bottom: -6px; }
+    .tray { background: #F6F6F5; border: 1px solid #EBEBE9; border-radius: 18px; }
+    .box { margin: -1px -1px 0; background: var(--white); border: 1px solid #EBEBE9; border-radius: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.035); transition: border-color .15s, box-shadow .15s; }
+    .box:focus-within { border-color: #DADAD8; box-shadow: 0 1px 2px rgba(0,0,0,.035); }
+    .box-field { display: flex; align-items: center; gap: 10px; padding: 6px 18px; }
+    .field-icon { color: var(--soft); flex: none; }
+    .box-field input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 17px; color: var(--ink); background: transparent; padding: 16px 0; }
+    .box-field input::placeholder { color: #A9A9A9; }
+    .box-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-top: 1px solid var(--line); }
+    .chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; font-size: 12px; color: var(--ink-2); background: var(--white); border: 1px solid var(--line-2); border-radius: 7px; }
+    .chip svg { color: var(--tint); }
+    .chip.all { color: var(--muted); background: var(--page); }
+    .box-bar { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; border-top: 1px solid #F2F2F0; }
+    .works { display: inline-flex; align-items: center; gap: 9px; margin-left: 6px; color: #B4B4B1; }
+    .works em { font-style: normal; font-size: 12px; color: #A9A9A6; }
+    .tool { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; font-size: 13px; color: var(--ink-2); border-radius: 9px; background: #F5F5F4; transition: background .15s; }
+    .tool:hover { background: #EDEDEB; }
+    .auto { margin-left: auto; font-size: 13.5px; color: var(--muted); }
+    .auto i { font-style: normal; font-size: 10px; margin-left: 2px; }
+    .send { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; background: var(--orange); color: #fff; font-weight: 600; font-size: 15px; transition: background .15s, transform .15s; }
+    .send:hover { background: var(--orange-dark); }
+    .send:active { transform: scale(.98); }
+    .send .spin { display: none; animation: spin 1s linear infinite; }
+    .send.busy .spin { display: block; }
+    .send.busy .go-icon { display: none; }
+    .send:disabled { cursor: progress; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .tray-note { display: block; text-align: center; font-size: 13.5px; color: #8A8A88; padding: 11px 18px 12px; }
+    .tray-note svg { color: #A6A6A4; vertical-align: -2px; margin-right: 6px; }
+    .notice { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 16px; background: var(--white); border: 1px solid #EBEBE9; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.035); text-align: left; animation: notice-in .35s cubic-bezier(.22,.61,.36,1); }
+    @keyframes notice-in { from { opacity: 0; transform: translateY(-6px); } }
+    .notice-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: #FFF1EB; color: #D63A05; }
+    .notice.is-info .notice-icon { background: var(--orange-tint); color: var(--orange); }
+    .notice-body { display: flex; flex-direction: column; gap: 2px; padding-top: 1px; }
+    .notice-title { font-size: 14.5px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+    .notice-text { font-size: 13.5px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+    .notice:not(.is-info) { border-color: #F6D3C6; }
+
+    /* result */
+    .rails > section.result-zone { padding: 0 28px; }
+    .rails > section.result-zone:has(.result[hidden]) { border-top: 0; }
+    .rails > section.result-zone:has(.result[hidden])::before, .rails > section.result-zone:has(.result[hidden])::after { display: none; }
+    .result { display: grid; grid-template-columns: 320px 1fr; gap: 26px; max-width: 980px; margin: 36px auto; padding: 14px; background: var(--white); border: 1px solid var(--line-2); border-radius: 18px; box-shadow: 0 20px 40px -28px rgba(0,0,0,.3); animation: rise .3s ease-out; scroll-margin-top: 24px; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+    .media { position: relative; align-self: start; overflow: hidden; background: #EEE; aspect-ratio: 16/10; border-radius: 12px; }
+    .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dur, .plat { position: absolute; font-family: var(--mono); font-size: 11px; padding: 3px 7px; border-radius: 6px; }
+    .dur { right: 8px; bottom: 8px; background: rgba(17,17,17,.85); color: #fff; }
+    .plat { left: 8px; top: 8px; background: var(--white); color: var(--ink); text-transform: uppercase; }
+    .info { padding: 4px 4px 0 0; }
+    .info h2 { font-size: 22px; line-height: 1.22; font-weight: 600; letter-spacing: -0.025em; margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .info > p { margin: 4px 0 14px; font-size: 13.5px; }
+    .opt-head { display: grid; grid-template-columns: 1fr auto 124px; gap: 14px; padding: 0 8px 8px 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); border-bottom: 1px solid var(--line); }
+    .opt-head span:nth-child(2) { text-align: right; }
+    .options { display: grid; }
+    .opt { position: relative; display: grid; grid-template-columns: 1fr auto 124px; align-items: center; gap: 14px; padding: 8px 6px 8px 12px; border-bottom: 1px solid var(--line); transition: background .12s; }
+    .opt:hover, .opt.active { background: #FAFAF8; }
+    .opt .q { display: flex; align-items: center; gap: 9px; }
+    .opt .q svg { color: var(--soft); }
+    .opt .q b { font-weight: 600; font-size: 15px; }
+    .opt .q em { font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border: 1px solid var(--line-2); color: var(--muted); border-radius: 5px; }
+    .opt[data-q="2160"] em, .opt[data-q="4320"] em { background: var(--orange-tint); border-color: #FFC9B5; color: var(--orange-dark); }
+    .opt.audio .q svg { color: var(--orange); }
+    .opt .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+    .dl { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 12px; font-size: 13px; font-weight: 500; border-radius: 9px; background: var(--ink); color: #fff; transition: background .12s; font-variant-numeric: tabular-nums; }
+    .dl:hover, .dl:disabled { background: var(--orange); }
+    .dl:disabled { cursor: progress; }
+    .opt.done .dl { background: #1F8A4C; }
+    .bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
+    .bar i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .5s ease; }
+
+    /* step cells (icon box + text) */
+    .cells { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .cell { display: flex; align-items: center; gap: 16px; padding: 30px 28px; }
+    .cell + .cell { border-left: 1px solid var(--line); }
+    .cell p { font-size: 15.5px; color: var(--ink-2); line-height: 1.4; white-space: nowrap; }
+    .cell b { display: block; font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--orange); margin-bottom: 2px; }
+    .cell-icon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; background: var(--white); border: 1px solid var(--line-2); border-radius: 11px; box-shadow: 0 1px 2px rgba(0,0,0,.05), inset 0 -2px 0 #F0F0EE; color: var(--ink); }
+
+    /* section heads */
+    .head { text-align: center; padding: 96px 28px 56px; }
+    .head h2, .faq h2 { font-size: clamp(32px, 4.2vw, 50px); line-height: 1.05; font-weight: 700; letter-spacing: -0.04em; max-width: 640px; margin: 20px auto 0; }
+
+    .row { display: grid; }
+    .row.four { grid-template-columns: repeat(4, 1fr); }
+    .row > div { padding: 30px 26px 34px; }
+    .row > div + div { border-left: 1px solid var(--line); }
+    .row h3 { font-size: 16.5px; font-weight: 600; letter-spacing: -0.015em; margin: 22px 0 6px; }
+    .row p { color: var(--muted); font-size: 14.5px; }
+    .stats > div { display: flex; flex-direction: column; gap: 6px; }
+    .stats strong { font-size: clamp(38px, 4.4vw, 56px); line-height: 1; font-weight: 700; letter-spacing: -0.05em; }
+    .stats strong em { font-style: normal; font-family: var(--pixel); color: var(--orange); font-size: .8em; margin-left: 2px; letter-spacing: 0; }
+    .stats span { font-size: 14px; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .tile { display: flex; align-items: center; gap: 12px; padding: 22px 26px; font-size: 15px; font-weight: 500; border-bottom: 1px solid var(--line); transition: background .12s; }
+    .tile:not(:nth-child(4n+1)) { border-left: 1px solid var(--line); }
+    .tile:nth-last-child(-n+4) { border-bottom: 0; }
+    .tile:hover { background: var(--white); }
+    .tile-icon { display: grid; place-items: center; width: 38px; height: 38px; background: var(--white); border: 1px solid var(--line-2); border-radius: 10px; transition: color .12s; }
+    .tile:hover .tile-icon { color: var(--tint); }
+
+    .faq { display: grid; grid-template-columns: 340px 1fr; gap: 48px; padding: 88px 40px; }
+    .faq h2 { text-align: left; margin: 20px 0 0; }
+    .faq-list { border-top: 1px solid var(--line-2); }
+    .faq details { border-bottom: 1px solid var(--line-2); padding: 18px 2px; }
+    .faq summary { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: ''; flex: none; width: 14px; height: 14px; opacity: .55;
+      background: linear-gradient(currentColor, currentColor) center/100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center/1.5px 100% no-repeat;
+      transition: background-size .25s ease, opacity .2s; }
+    .faq summary:hover::after { opacity: 1; }
+    .faq details.is-open summary::after { background-size: 100% 1.5px, 1.5px 0; opacity: 1; }
+    .faq details p { overflow: hidden; }
+    .faq details p { color: var(--muted); font-size: 15px; margin-top: 8px; max-width: 600px; }
+
+    .cta { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding: 96px 40px 80px; }
+    .cta h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; font-weight: 700; letter-spacing: -0.045em; color: #fff; margin-top: 22px; }
+    .cta .soft { color: #6F6F74; }
+    .cta-note { margin-top: 20px; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6E6E72; }
+    .badge.dark { background: #161618; border-color: #2A2A2E; color: #BDBDC1; box-shadow: none; }
+    .btn-light { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 600; font-size: 16px; transition: background .2s, transform .15s; }
+    .btn-light .arr { font-size: 20px; line-height: 1; transition: transform .2s; }
+    .btn-light:hover { background: #E9E9E7; }
+    .btn-light:hover .arr { transform: translateX(4px); }
+    .btn-light:active { transform: scale(.98); }
+
+    /* counter */
+    .counter { text-align: center; padding: 96px 28px 64px; }
+    .counter h2 { font-size: clamp(32px, 4.2vw, 50px); line-height: 1.05; font-weight: 700; letter-spacing: -0.04em; margin: 20px auto 36px; }
+    .counter-dots { display: block; width: 100%; height: clamp(150px, 22vw, 260px); cursor: crosshair; }
+    .pill-note { display: inline-flex; gap: 6px; margin-top: 28px; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 99px; background: var(--white); font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .pill-note b { font-weight: 500; color: var(--ink-2); }
+
+    /* footer: black & white, dot-matrix wordmark */
+    .foot { background: #0C0C0D; color: #8C8C90; padding: 0 var(--rail); }
+    .foot-in { border-left: 1px solid #1C1C1F; border-right: 1px solid #1C1C1F; }
+    .foot-divider { position: relative; height: 1px; background: #232326; }
+    .mk-d { position: absolute; top: -5px; width: 11px; height: 11px; background: linear-gradient(#5A5A5F, #5A5A5F) center/1px 100% no-repeat, linear-gradient(#5A5A5F, #5A5A5F) center/100% 1px no-repeat; }
+    .mk-d.l { left: -6px; } .mk-d.r { right: -6px; }
+    .foot-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 26px 40px; }
+    .foot-copy, .foot-label, .foot-legal { font-family: var(--mono); font-size: 12.5px; }
+    .foot-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .foot-label { margin-right: 4px; color: #6E6E72; }
+    .ghost-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid #2A2A2E; border-radius: 9px; font-family: var(--mono); font-size: 12.5px; color: #D6D6D8; transition: background .18s, color .18s, border-color .18s, transform .18s; }
+    .ghost-btn svg { transition: transform .18s; }
+    .ghost-btn:hover { background: #fff; color: #0C0C0D; border-color: #fff; transform: translateY(-1px); }
+    .ghost-btn:hover svg { transform: scale(1.1); }
+    .foot-mark { padding: 12px 24px 4px; }
+    .wordmark { display: block; width: 100%; height: clamp(120px, 20vw, 260px); cursor: crosshair; }
+    .foot-legal { padding: 4px 40px 28px; color: #55555A; text-align: right; }
+
+    /* tablet */
+    @media (max-width: 900px) {
+      :root { --rail: 20px; }
+      .nav nav { display: none; }
+      .result { grid-template-columns: 1fr; }
+      /* the hero's inner ruled column sits too close to the rails here */
+      .ruled { border: 0; padding: 36px 0 44px; }
+      .mk { display: none; }
+      /* steps stay three across, icon above text */
+      .cell { flex-direction: column; align-items: flex-start; gap: 14px; padding: 26px 22px; }
+      .head, .counter { padding: 80px 28px 48px; }
+      .row.four { grid-template-columns: repeat(2, 1fr); }
+      .row > div:nth-child(3) { border-left: 0; }
+      .row > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .tile { padding: 18px 16px; gap: 10px; font-size: 14.5px; }
+      .faq { grid-template-columns: 1fr; gap: 24px; padding: 64px 32px; }
+      .cta { padding: 80px 32px 64px; }
+      .foot-top { padding: 24px 32px; }
+      .foot-legal { padding: 4px 32px 26px; }
+    }
+    /* small tablet / large phone: platforms two across */
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .tile:not(:nth-child(4n+1)) { border-left: 0; }
+      .tile:nth-child(2n) { border-left: 1px solid var(--line); }
+      .tile:nth-last-child(-n+4) { border-bottom: 1px solid var(--line); }
+      .tile:nth-last-child(-n+2) { border-bottom: 0; }
+    }
+    /* phone */
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      :root { --rail: 0px; }
+      /* no side rails on phones, so hide the "+" markers that would be cut in half */
+      .rails > section::before, .rails > section::after, .mk-d { display: none !important; }
+      .nav { padding: 14px 16px; }
+      .hero { padding: 52px 18px 32px; }
+      .zone, .rails > section.result-zone { padding: 0 12px; }
+      .ruled { padding: 24px 0 32px; }
+      .tool span, .auto, .works em { display: none; }
+      .send { margin-left: auto; }
+      .cells { grid-template-columns: 1fr; }
+      .cell { flex-direction: row; align-items: center; gap: 16px; padding: 18px 20px; }
+      .cell + .cell { border-left: 0; border-top: 1px solid var(--line); }
+      .head, .counter { padding: 60px 20px 36px; }
+      .row.four:not(.stats) { grid-template-columns: 1fr; }
+      .row.four:not(.stats) > div + div { border-left: 0; border-top: 1px solid var(--line); }
+      .row > div { padding: 24px 20px 26px; }
+      .row h3 { margin-top: 16px; }
+      .counter h2 { margin-bottom: 24px; }
+      .counter-dots { height: 32vw; }
+      .pill-note { white-space: nowrap; margin-top: 18px; }
+      .pill-note b { display: none; }
+      .tile { padding: 16px 18px; }
+      .faq { padding: 52px 20px; }
+      .faq summary { font-size: 16px; }
+      .opt-head { display: none; }
+      .opt { grid-template-columns: 1fr auto; }
+      .opt .meta { grid-column: 1; grid-row: 2; text-align: left; }
+      .opt .dl { grid-row: 1 / span 2; grid-column: 2; }
+      .cta { padding: 60px 20px 48px; }
+      .foot { padding: 0; }
+      .foot-in { border: 0; }
+      .foot-top { padding: 22px 20px; }
+      .foot-label { display: none; }
+      .foot-mark { padding: 8px 14px 4px; }
+      .wordmark { height: 22vw; }
+      .foot-legal { padding: 4px 20px 24px; text-align: left; }
+    }
+  </style>
+</body>
+</html>

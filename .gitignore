@@ -1,0 +1,16 @@
+# dependencies and build output
+node_modules
+dist
+.astro
+.vercel
+.output
+
+# secrets and local settings (never upload these)
+.env
+.env.*
+.claude/settings.local.json
+
+# logs and system files
+npm-debug.log*
+*.log
+.DS_Store

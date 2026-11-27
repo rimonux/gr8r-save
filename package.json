@@ -1,0 +1,20 @@
+{
+  "name": "gr8r-save",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paste a link, save the video in up to 8K or as MP3. Gr8r Save by Gr8r Studio.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node ./dist/server/entry.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.1.14",
+    "@astrojs/vercel": "^11.0.22",
+    "astro": "^7.4.1"
+  }
+}
